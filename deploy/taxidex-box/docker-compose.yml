@@ -1,0 +1,36 @@
+services:
+  brand-engine:
+    image: ghcr.io/taxiidex/brand-engine:latest
+    container_name: taxidex-brand-engine
+    restart: unless-stopped
+    networks: [taxidex]
+    ports: ["127.0.0.1:5006:5000"]
+    environment:
+      MAIN_URL: "https://engine.taxidex.com"
+      FRONTEND_URL: "https://engine.taxidex.com"
+      NEXT_PUBLIC_BACKEND_URL: "https://engine.taxidex.com/api"
+      BACKEND_INTERNAL_URL: "http://localhost:3000"
+      DATABASE_URL: "<set on box>"
+      REDIS_URL: "redis://taxidex-redis:6379"
+      TEMPORAL_ADDRESS: "taxidex-temporal:7233"
+      TEMPORAL_NAMESPACE: "brandengine"
+      JWT_SECRET: "<set on box>"
+      IS_GENERAL: "true"
+      DISABLE_REGISTRATION: "true"
+      STORAGE_PROVIDER: "local"
+      UPLOAD_DIRECTORY: "/uploads"
+      NEXT_PUBLIC_UPLOAD_DIRECTORY: "/uploads"
+      FACEBOOK_APP_ID: "<set on box>"
+      FACEBOOK_APP_SECRET: "<set on box>"
+      LINKEDIN_CLIENT_ID: "<set on box>"
+      LINKEDIN_CLIENT_SECRET: "<set on box>"
+      PIXABAY_API_KEY: "<set on box>"
+      LLM_PROVIDER: "anthropic"
+      HIDDEN_PROVIDERS: "bluesky,devto,discord,dribbble,gmb,hashnode,instagram-standalone,kick,lemmy,listmonk,mastodon,mastodon-custom,medium,mewe,moltbook,nostr,pinterest,reddit,skool,slack,telegram,threads,tiktok,tiktok-business,tumblr,twitch,vk,whop,wordpress,wrapcast,x,youtube"
+      ANTHROPIC_API_KEY: "<set on box>"
+    volumes:
+      - /www/dockerdata/brand-engine/uploads:/uploads
+      - /www/dockerdata/brand-engine/config:/config
+networks:
+  taxidex:
+    external: true
